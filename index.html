@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зерня: кав'ярня зі свіжообсмаженою кавою</title>
+<meta name="description" content="Зерня: авторська кава, свіжа випічка й затишок. Замовте напій наперед і забирайте без черги.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2a1d15;--soft:#6f5b4d;--brown:#3b2418;--accent:#c4673a;--line:#e5d8c6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,239,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;text-decoration:none}
+.logo span{color:var(--accent)}
+.top nav{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{background:var(--brown);color:#fff;padding:9px 18px;border-radius:99px}
+@media(max-width:640px){.top nav a.hide{display:none}}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:99px;font-size:17px;transition:transform .15s,background .15s}
+.btn:hover{background:#a8532b;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+@media(max-width:480px){.btn.ghost{margin:12px 0 0}}
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr 1fr}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.02;font-weight:800}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:19px;color:var(--soft);margin:22px 0 32px;max-width:520px}
+.today{margin-top:34px;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:#3fa35b;box-shadow:0 0 0 4px #3fa35b33}
+.art{position:relative;background:var(--brown);border-radius:36px;aspect-ratio:1/1.05;display:grid;place-items:center;overflow:hidden}
+.art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c4673a55,transparent 70%)}
+.art svg{width:72%;position:relative}
+.steam{animation:steam 3.2s ease-in-out infinite;transform-origin:center bottom;opacity:.0}
+.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-22px)}}
+.badge{position:absolute;right:18px;bottom:18px;background:var(--card);color:var(--ink);border-radius:18px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.badge small{display:block;font-weight:400;color:var(--soft)}
+.strip{background:var(--brown);color:#f3e6d3;padding:22px 0}
+.strip .wrap{display:grid;gap:14px;text-align:center}
+@media(min-width:760px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+.strip b{display:block;font-family:'Playfair Display',serif;font-size:26px;color:#fff}
+.strip span{font-size:14px;opacity:.85}
+h2{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:800;margin-bottom:14px}
+.sub{color:var(--soft);font-size:18px;max-width:560px;margin-bottom:36px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px 20px;border-radius:99px;cursor:pointer}
+.tab.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.menu{display:none;gap:0 48px}
+.menu.on{display:grid}
+@media(min-width:760px){.menu.on{grid-template-columns:1fr 1fr}}
+.item{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed #cdb99f}
+.item h3{font-family:'Inter',sans-serif;font-size:18px;font-weight:700;margin-bottom:2px}
+.item p{font-size:14px;color:var(--soft)}
+.item .p{font-weight:700;white-space:nowrap;font-size:18px}
+.about .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.about .wrap{grid-template-columns:1fr 1fr}}
+.about-box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+.about-box p{color:var(--soft);font-size:17px;margin-bottom:14px}
+.cards{display:grid;gap:16px;margin-top:8px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.ico{width:46px;height:46px;border-radius:14px;background:#c4673a1f;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--soft);font-size:16px}
+.how{background:var(--brown);color:#f3e6d3;border-radius:36px;padding:48px 32px}
+.how h2{color:#fff}
+.steps{display:grid;gap:20px;margin-top:24px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step b{font-family:'Playfair Display',serif;font-size:44px;color:var(--accent);display:block;line-height:1}
+.step h3{color:#fff;font-size:21px;margin:8px 0 6px}
+.step p{opacity:.85;font-size:16px}
+.visit{display:grid;gap:24px}
+@media(min-width:860px){.visit{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px}
+.box h3{font-size:24px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.row:last-child{border:0}
+.row span:first-child{color:var(--soft)}
+.map{background:repeating-linear-gradient(45deg,#ecdfcb,#ecdfcb 12px,#e5d6bf 12px,#e5d6bf 24px);border-radius:20px;min-height:140px;display:grid;place-items:center;margin-bottom:16px;font-weight:700;color:var(--soft)}
+.final{text-align:center;padding:96px 0}
+.final p{color:var(--soft);font-size:19px;max-width:520px;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--soft);font-size:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.steam{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top">Зерня<span>.</span></a>
+<nav>
+<a class="hide" href="#menu">Меню</a>
+<a class="hide" href="#pro-nas">Про нас</a>
+<a class="hide" href="#vizyt">Адреса</a>
+<a class="pill" href="#zamovyty">Замовити</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="eyebrow">Кав'ярня · свіжий обсмаж</span>
+<h1>Кава, з якої <em>починається</em> гарний день</h1>
+<p class="lead">Обсмажуємо зерно щотижня, печемо круасани зранку й заварюємо так, як любимо самі. Замовте наперед і забирайте без черги.</p>
+<a class="btn" href="#zamovyty">Замовити до приходу</a>
+<a class="btn ghost" href="#menu">Дивитись меню</a>
+<div class="today"><span class="dot" id="dot"></span><span id="todayTxt">Щодня з кавою для вас</span></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 300 300" fill="none">
+<path class="steam" d="M110 90c-14-16 14-26 0-44" stroke="#f3e6d3" stroke-width="7" stroke-linecap="round"/>
+<path class="steam s2" d="M150 90c-14-16 14-26 0-44" stroke="#f3e6d3" stroke-width="7" stroke-linecap="round"/>
+<path class="steam s3" d="M190 90c-14-16 14-26 0-44" stroke="#f3e6d3" stroke-width="7" stroke-linecap="round"/>
+<path d="M60 120h170v60c0 40-34 72-85 72s-85-32-85-72v-60z" fill="#f6efe4"/>
+<path d="M230 138h20c20 0 20 44 0 44h-24" stroke="#f6efe4" stroke-width="14" stroke-linecap="round"/>
+<ellipse cx="145" cy="120" rx="85" ry="14" fill="#c4673a"/>
+<path d="M120 120c10 8 40 8 50 0" stroke="#f6efe4" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="145" cy="270" rx="110" ry="10" fill="#00000033"/>
+</svg>
+<div class="badge">Флет-вайт<small>найпопулярніший напій</small></div>
+</div>
+</div>
+</section>
+
+<div class="strip">
+<div class="wrap">
+<div><b>7:30</b><span>відчиняємось щодня</span></div>
+<div><b>100%</b><span>арабіка власного обсмаження</span></div>
+<div><b>5 хв</b><span>і напій на стійці, якщо замовили наперед</span></div>
+<div><b>0</b><span>черг зранку</span></div>
+</div>
+</div>
+
+<section id="menu">
+<div class="wrap reveal">
+<h2>Меню</h2>
+<p class="sub">Коротко і без зайвого: те, що ми справді варимо й печемо щодня.</p>
+<div class="tabs" role="tablist">
+<button class="tab on" data-t="k">Кава</button>
+<button class="tab" data-t="a">Альтернатива</button>
+<button class="tab" data-t="e">Випічка</button>
+</div>
+
+<div class="menu on" id="k">
+<div class="item"><div><h3>Еспресо</h3><p>Насичений, з карамельною нотою</p></div><div class="p">55 ₴</div></div>
+<div class="item"><div><h3>Американо</h3><p>Чистий смак, м'яка кислинка</p></div><div class="p">65 ₴</div></div>
+<div class="item"><div><h3>Капучино</h3><p>Класика з щільною пінкою</p></div><div class="p">85 ₴</div></div>
+<div class="item"><div><h3>Флет-вайт</h3><p>Подвійний еспресо, оксамитове молоко</p></div><div class="p">95 ₴</div></div>
+<div class="item"><div><h3>Лате</h3><p>Ніжний, для повільного ранку</p></div><div class="p">90 ₴</div></div>
+<div class="item"><div><h3>Раф</h3><p>Вершки, ваніль, солодкий настрій</p></div><div class="p">105 ₴</div></div>
+</div>
+
+<div class="menu" id="a">
+<div class="item"><div><h3>Фільтр-кава</h3><p>Сорт дня, заварюємо при вас</p></div><div class="p">90 ₴</div></div>
+<div class="item"><div><h3>Айс-лате</h3><p>З льодом, холодний і бадьорий</p></div><div class="p">100 ₴</div></div>
+<div class="item"><div><h3>Какао</h3><p>Справжнє, на гарячому молоці</p></div><div class="p">85 ₴</div></div>
+<div class="item"><div><h3>Чай у чайнику</h3><p>Чорний, зелений або трав'яний</p></div><div class="p">80 ₴</div></div>
+<div class="item"><div><h3>Рослинне молоко</h3><p>Овсяне або мигдальне, до будь-якої кави</p></div><div class="p">+20 ₴</div></div>
+</div>
+
+<div class="menu" id="e">
+<div class="item"><div><h3>Круасан класичний</h3><p>Випікаємо щоранку</p></div><div class="p">70 ₴</div></div>
+<div class="item"><div><h3>Круасан із мигдалем</h3><p>Хрустка скоринка, ніжний крем</p></div><div class="p">90 ₴</div></div>
+<div class="item"><div><h3>Чізкейк</h3><p>Нью-йоркський, з ягідним соусом</p></div><div class="p">110 ₴</div></div>
+<div class="item"><div><h3>Брауні</h3><p>Темний шоколад і горіхи</p></div><div class="p">75 ₴</div></div>
+</div>
+</div>
+</section>
+
+<section class="about" id="pro-nas">
+<div class="wrap reveal">
+<div>
+<span class="eyebrow">Про нас</span>
+<h2>Невеликий простір, де нікуди поспішати</h2>
+<p class="sub" style="margin-bottom:0">Ми любимо каву, яка має смак, а не лише міцність. Тому беремо зерно в перевірених фермерів, обсмажуємо малими партіями й вчимо бариста пояснювати, що в чашці.</p>
+</div>
+<div class="about-box">
+<p><b>Зерно.</b> Щотижня свіжий обсмаж, тому аромат у вас у чашці, а не на полиці.</p>
+<p><b>Випічка.</b> Круасани, брауні й чізкейки печемо щоранку в нашій кухні.</p>
+<p><b>Затишок.</b> Тепле світло, розетки біля столиків і плед для холодних вечорів.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap reveal">
+<h2>Чому до нас повертаються</h2>
+<div class="cards">
+<div class="card"><div class="ico">☕</div><h3>Свіжий обсмаж</h3><p>Кава з нашої обсмажки, не старіша за кілька тижнів.</p></div>
+<div class="card"><div class="ico">⏱</div><h3>Без черги</h3><p>Замовили в Telegram, і напій чекає на стійці, коли ви заходите.</p></div>
+<div class="card"><div class="ico">🥐</div><h3>Тепла випічка</h3><p>Щоранку з печі, до обіду найсмачніша.</p></div>
+</div>
+</div>
+</section>
+
+<section id="zamovyty">
+<div class="wrap reveal">
+<div class="how">
+<h2>Як замовити наперед</h2>
+<p style="opacity:.85;font-size:18px;max-width:520px">Три кроки, і ви обходите чергу.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Напишіть у Telegram</h3><p>Оберіть напій і випічку, вкажіть ім'я.</p></div>
+<div class="step"><b>2</b><h3>Скажіть, коли прийдете</h3><p>Ми приготуємо точно до вашого часу.</p></div>
+<div class="step"><b>3</b><h3>Забирайте</h3><p>Напій чекає на стійці. Оплата на місці.</p></div>
+</div>
+<div style="margin-top:32px"><a class="btn" href="https://t.me/anthide2523">Замовити в Telegram</a></div>
+</div>
+</div>
+</section>
+
+<section id="vizyt" style="padding-top:0">
+<div class="wrap reveal">
+<h2>Приходьте</h2>
+<p class="sub">Ми поруч, і для вас завжди знайдеться столик.</p>
+<div class="visit">
+<div class="box">
+<h3>Години роботи</h3>
+<div class="row"><span>Пн – Пт</span><b>7:30 – 21:00</b></div>
+<div class="row"><span>Субота</span><b>8:30 – 21:00</b></div>
+<div class="row"><span>Неділя</span><b>9:00 – 20:00</b></div>
+</div>
+<div class="box">
+<h3>Де ми</h3>
+<div class="map">Тут буде карта</div>
+<div class="row"><span>Адреса</span><b>[вказати адресу]</b></div>
+<div class="row"><span>Telegram</span><b>@anthide2523</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap reveal">
+<h2>Ваша чашка вже чекає</h2>
+<p>Замовте напій наперед або просто заходьте на ранкову каву.</p>
+<a class="btn" href="https://t.me/anthide2523">Замовити в Telegram</a>
+</div>
+</section>
+
+<footer>
+<div class="wrap">Зерня · демо-проєкт: назва, меню, ціни й години умовні. Сайт зробив Антон.</div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.menu').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+  });
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+(function(){
+  var h={0:[9,0,20,0],1:[7,30,21,0],2:[7,30,21,0],3:[7,30,21,0],4:[7,30,21,0],5:[7,30,21,0],6:[8,30,21,0]};
+  var n=new Date(),t=h[n.getDay()],m=n.getHours()*60+n.getMinutes();
+  var o=t[0]*60+t[1],c=t[2]*60+t[3],el=document.getElementById('todayTxt'),d=document.getElementById('dot');
+  function f(a,b){return a+':'+(b<10?'0'+b:b)}
+  if(m>=o&&m<c){el.textContent='Зараз відчинено до '+f(t[2],t[3])}
+  else{d.style.background='#b9774f';d.style.boxShadow='0 0 0 4px #b9774f33';
+    el.textContent=m<o?'Відчиняємось сьогодні о '+f(t[0],t[1]):'Зараз зачинено. Чекаємо завтра'}
+})();
+</script>
+</body>
+</html>
